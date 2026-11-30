@@ -20,14 +20,14 @@ Fat-tailed dwarf lemur	Cheirogaleus medius	HLcheMed1	Yes	Hibernation	Primates
 Indochinese shrew	Crocidura indochinensis		No	Non-Hibernation	Eulipotyphla
 Northern mole vole	Ellobius talpinus	HLellTal1	Yes	Non-hibernation	Rodentia
 Eastern red bat	Lasiurus borealis	HLlasBor1	Yes	Hibernation	Chiroptera
-Gray mouse lemur	Microcebus murinus	micMur3	Yes	Conditional	Primates
+Gray mouse lemur	Microcebus murinus	micMur3	Yes	Hibernation	Primates
 Common bent-wing bat	Miniopterus schreibersii	HLminSch1	Yes	Hibernation	Chiroptera
 Greater mouse-eared bat	Myotis myotis	HLmyoMyo6	Yes	Hibernation	Chiroptera
 Common pipistrelle	Pipistrellus pipistrellus	HLpipPip2	Yes	Hibernation	Chiroptera
 Chinese rufous horseshoe bat	Rhinolophus sinicus	HLrhiSin1	Yes	Hibernation	Chiroptera
 Daurian ground squirrel	Spermophilus dauricus	HLspeDau1	Yes	Hibernation	Rodentia
-Mexican free-tailed bat	Tadarida brasiliensis	HLtadBra1	Yes	Conditional	Chiroptera
-Polar bear	Ursus maritimus	ursMar1	Yes	Conditional	Carnivora
+Mexican free-tailed bat	Tadarida brasiliensis	HLtadBra1	Yes	Non-hibernation	Chiroptera
+Polar bear	Ursus maritimus	ursMar1	Yes	Non-hibernation	Carnivora
 Meadow jumping mouse	Zapus hudsonius	HLzapHud1	Yes	Hibernation	Rodentia
 Yellow-bellied marmot	Marmota flaviventris	HLmarFla1	Yes	Hibernation	Rodentia
 Himalayan marmot	Marmota himalayana	HLmarHim1	Yes	Hibernation	Rodentia
