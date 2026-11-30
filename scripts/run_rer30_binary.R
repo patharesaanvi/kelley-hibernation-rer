@@ -91,10 +91,12 @@ if (length(phenv) != ncol(rer)) {
 
 # Run the association step exactly as a technical test.
 # min.sp and min.pos follow example settings from the walkthrough.
+# This cluster's installed RERconverge version does not accept the
+# newer walkthrough options winsorizeRER, winsorizetrait, or bootstrap.
+# Only pass arguments confirmed accepted in the previous SLURM run.
 association <- correlateWithBinaryPhenotype(
   rer, phenv, min.sp = 10, min.pos = 2,
-  weighted = "auto", winsorizeRER = NULL,
-  winsorizetrait = NULL, bootstrap = FALSE
+  weighted = "auto"
 )
 saveRDS(association, file.path(outdir, "binary_association.rds"))
 write.table(as.data.frame(association),
@@ -105,7 +107,8 @@ cat("Association table dimensions:",
 
 # Figure 2: distribution of available association p-values.
 if ("P" %in% colnames(association)) {
-  p_values <- as.numeric(association[, "P"])\n  p <- p_values[is.finite(p_values)]
+  p_values <- as.numeric(association[, "P"])
+  p <- p_values[is.finite(p_values)]
   if (length(p) > 0L) {
     pdf(file.path(outdir, "association_pvalues.pdf"), width = 8, height = 6)
     tryCatch(hist(p, breaks = 10, xlab = "Unadjusted p-value",
