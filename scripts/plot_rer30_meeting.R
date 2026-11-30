@@ -45,7 +45,16 @@ pdf(tree_file, width = 13, height = 17, useDingbats = FALSE)
 tryCatch({
   tip_col <- ifelse(fg, "#C44E52", ifelse(bg, "#4477AA", "#888888"))
   par(mar = c(2, 1, 4, 2))
-  plot.phylo(trees$masterTree, type = "phylogram", use.edge.length = FALSE,
+  # Replace assembly IDs with common species names for display only.
+  # Do not modify the original master-tree labels used by RERconverge.
+  display_tree <- trees$masterTree
+  display_names <- trimws(class$common_name)
+  if (anyNA(display_names) || any(!nzchar(display_names)) ||
+      anyDuplicated(display_names)) {
+    stop("Common species names must be nonempty and unique for plotting")
+  }
+  display_tree$tip.label <- display_names
+  plot.phylo(display_tree, type = "phylogram", use.edge.length = FALSE,
              direction = "rightwards", cex = 0.68, tip.color = tip_col,
              no.margin = FALSE, label.offset = 0.4,
              main = "Hibernation phenotype: 53 mammalian species")
@@ -111,7 +120,7 @@ tryCatch({
   lim <- range(c(-0.35, 0.55, x), finite = TRUE)
   par(mar = c(7, 9, 4, 3))
   plot(x, y, type = "n", ylim = c(0.5, n + 0.5), xlim = lim,
-       yaxt = "n", ylab = "", xlab = "RER–hibernation association (Rho)",
+       yaxt = "n", ylab = "", xlab = "Correlation with hibernation (Rho)",
        main = "30-gene pilot: association with hibernation")
   abline(v = 0, col = "gray70", lty = 2)
   segments(0, y, x, y, col = cols, lwd = 2)
