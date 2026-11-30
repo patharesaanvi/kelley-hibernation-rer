@@ -74,6 +74,21 @@ stopifnot("TRIM52" %in% rownames(rermat),
 trim_rer_tree <- returnRersAsTree(trees, rermat, "TRIM52", plot = FALSE)
 stopifnot(inherits(trim_rer_tree, "phylo"),
           length(trim_rer_tree$edge.length) == nrow(trim_rer_tree$edge))
+
+# Change tip labels for display only: map TRIM52 assembly IDs to the
+# common names recorded in the same phenotype metadata as Figure 1.
+# The phylogeny and RER branch values are left unchanged.
+trim_idx <- match(trim_rer_tree$tip.label, class$assembly_id)
+if (anyNA(trim_idx)) {
+  stop("No common name for TRIM52 tips: ",
+       paste(trim_rer_tree$tip.label[is.na(trim_idx)], collapse = ", "))
+}
+trim_names <- trimws(class$common_name[trim_idx])
+if (anyNA(trim_names) || any(!nzchar(trim_names)) ||
+    anyDuplicated(trim_names)) {
+  stop("TRIM52 common species names must be nonempty and unique")
+}
+trim_rer_tree$tip.label <- trim_names
 rates <- trim_rer_tree$edge.length
 finite <- is.finite(rates)
 if (!any(finite)) stop("TRIM52 contains no finite branch RER values")
