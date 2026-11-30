@@ -56,16 +56,46 @@ tryCatch({
 }, finally = dev.off())
 cat("Created:", tree_file, "\n")
 
-# 2. TRIM52 RER phylogenetic heatmap using the walkthrough's treePlotRers.
-# This plot shows the gene's relative rates; it does not, by itself,
-# color the foreground/background phenotype.
+# 2. TRIM52 RER phylogeny. The prior treePlotRers PDF clipped almost
+# the entire tree; instead extract RERs as a phylo object and plot with ape.
+# The returned tree carries RER values as edge lengths (not elapsed time).
 rer_file <- file.path(outdir, "02_TRIM52_RER_phylogeny.pdf")
 stopifnot("TRIM52" %in% rownames(rermat),
           "TRIM52" %in% names(trees$trees))
-pdf(rer_file, width = 14, height = 16, useDingbats = FALSE)
+trim_rer_tree <- returnRersAsTree(trees, rermat, "TRIM52", plot = FALSE)
+stopifnot(inherits(trim_rer_tree, "phylo"),
+          length(trim_rer_tree$edge.length) == nrow(trim_rer_tree$edge))
+rates <- trim_rer_tree$edge.length
+finite <- is.finite(rates)
+if (!any(finite)) stop("TRIM52 contains no finite branch RER values")
+max_abs <- max(abs(rates[finite]))
+if (max_abs <= 0) max_abs <- 1
+# Blue = negative RER; white = zero; red = positive RER; grey = NA.
+palette_rer <- grDevices::colorRampPalette(c("#2166AC", "#FFFFFF", "#B2182B"))(101)
+rate_indices <- 1 + round(100 * (pmax(-max_abs, pmin(max_abs, rates)) + max_abs) /
+                            (2 * max_abs))
+edge_cols <- rep("#AAAAAA", length(rates))
+edge_cols[finite] <- palette_rer[rate_indices[finite]]
+pdf(rer_file, width = 15, height = 17, useDingbats = FALSE)
 tryCatch({
-  treePlotRers(treesObj = trees, rermat = rermat,
-               index = "TRIM52", type = "c", nlevels = 9, figwid = 14)
+  layout(matrix(c(1, 2), nrow = 1), widths = c(8, 2))
+  par(mar = c(2, 1, 4, 1))
+  plot.phylo(trim_rer_tree, use.edge.length = FALSE, type = "phylogram",
+             direction = "rightwards", edge.color = edge_cols,
+             edge.width = 2.6, cex = 0.72, no.margin = FALSE,
+             main = "TRIM52: relative evolutionary rates across mammals")
+  par(mar = c(5, 1, 6, 4))
+  plot.new()
+  plot.window(xlim = c(0, 1), ylim = c(-1.1, 1.1))
+  breaks <- seq(-max_abs, max_abs, length.out = 102)
+  for (i in seq_len(101))
+    rect(0.12, breaks[i] / max_abs, 0.52, breaks[i+1] / max_abs,
+         col = palette_rer[i], border = NA)
+  axis(4, at = seq(-1, 1, length.out = 5),
+       labels = sprintf("%.2f", seq(-max_abs, max_abs, length.out = 5)),
+       las = 1, tick = FALSE, cex.axis = 0.9)
+  text(0.32, 1.09, "RER", cex = 1.1, font = 2)
+  text(0.32, -1.09, "Gray: missing RER", cex = 0.75)
 }, finally = dev.off())
 cat("Created:", rer_file, "\n")
 
@@ -79,7 +109,7 @@ tryCatch({
   cols <- ifelse(rownames(results) == "TRIM52", "#C44E52", "#4477AA")
   x <- as.numeric(results$Rho)
   lim <- range(c(-0.35, 0.55, x), finite = TRUE)
-  par(mar = c(5, 9, 4, 3))
+  par(mar = c(7, 9, 4, 3))
   plot(x, y, type = "n", ylim = c(0.5, n + 0.5), xlim = lim,
        yaxt = "n", ylab = "", xlab = "RER–hibernation association (Rho)",
        main = "30-gene pilot: association with hibernation")
@@ -95,8 +125,8 @@ tryCatch({
                     "Other pilot genes"),
          pch = 19, col = c("#C44E52", "#4477AA"), bty = "n",
          cex = 0.84)
-  mtext("Exploratory 30-gene pilot; not validated biological evidence",
-        side = 1, line = 3.2, cex = 0.77, col = "gray40")
+  mtext("Exploratory pilot; biological interpretation requires validation",
+        side = 1, line = 5.1, cex = 0.73, col = "gray40")
 }, finally = dev.off())
 cat("Created:", rank_file, "\n")
 cat("SUCCESS: Three pilot figures generated in", outdir, "\n")
