@@ -156,8 +156,6 @@ The figure plots the `Rho` association coefficient for all 30 genes, highlightin
 
 ## 3. Run the MSigDB pathway-enrichment technical test
 
-**Question:** Do curated gene sets contain pilot genes with unusually high/low association rankings?
-
 **Inputs:** `binary_association.tsv` from step 1 and MSigDB `c2.all.v2026.2.Hs.symbols.gmt` (7,837 C2 curated gene sets). The exact GMT filename/version must be recorded; our script also writes its MD5 checksum to `input_provenance.txt`.
 
 The [analysis script](../scripts/run_rer30_enrichment.R) executes these operations:
