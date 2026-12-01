@@ -2,7 +2,7 @@
 
 This **worked example** documents what we ran **after** the 30-gene gene trees and relative evolutionary-rate (RER) residuals were generated. Earlier steps (sequence retrieval, alignment, RAxML-NG, `readTrees`, `getAllResiduals`) will receive their own tutorial later.
 
-**Purpose:** reproduce the binary-trait association, three figures, and pathway-enrichment technical test on UCSC Hummingbird. Results are **exploratory**: the phenotype labels, phylogenetic treatment, gene coverage and RER estimates require biological validation. The documented commands ran on existing Hummingbird inputs, **not from a fresh clone with only repository files**.
+**Purpose:** reproduce the binary-trait association, three figures, and pathway-enrichment technical test on UCSC Hummingbird. Results are **exploratory**: the phenotype labels, phylogenetic treatment, gene coverage and RER estimates require biological validation. The documented commands ran on existing Hummingbird inputs.
 
 ## 0. What you need before starting
 
