@@ -138,7 +138,7 @@ The figure plots the `Rho` association coefficient for all 30 genes, highlightin
 
 ## 3. Run the MSigDB pathway-enrichment technical test
 
-**Inputs:** `binary_association.tsv` from step 1 and MSigDB `c2.all.v2026.2.Hs.symbols.gmt` (7,837 C2 curated gene sets). The exact GMT filename/version must be recorded; our script also writes its MD5 checksum to `input_provenance.txt`.
+**Inputs:** `binary_association.tsv` from step 1 and MSigDB `c2.all.v2026.2.Hs.symbols.gmt` (7,837 C2 curated gene sets). The exact GMT filename/version must be recorded; I recorded the MSigDB file version and saved a checksum in input_provenance.txt to verify which pathway annotation file was used.
 
 The [analysis script](../scripts/run_rer30_enrichment.R) executes these operations:
 
