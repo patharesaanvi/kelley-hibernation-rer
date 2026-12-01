@@ -130,7 +130,7 @@ sbatch slurm/run_rer30_figures.sh
 | `02_TRIM52_RER_phylogeny.pdf` | `returnRersAsTree(trees, rermat, "TRIM52", plot = FALSE)` | TRIM52 branch RERs: red positive, blue negative, white near zero, gray missing; 30 retained species |
 | `03_all30_gene_associations.pdf` | Association table `Rho` column | All 30 correlation coefficients; TRIM52 highlighted, not the only tested gene |
 
-The figure script calls `ape::plot.phylo(..., use.edge.length = FALSE)` for the TRIM52 drawing because the returned edge lengths hold **RER values**, not physical distances. The common-name mapping changes *labels only*; it does not modify RER estimates or topology.
+For the TRIM52 tree, I used branch colors to represent relative evolutionary rates instead of using the RER values as branch lengths. I also replaced the genome assembly IDs with common species names to make the figure easier to read. These changes only affect how the tree is displayed, not the underlying results.
 
 **Inspect/copy PDFs from Hummingbird** (run on your Mac, adjusting hostname if needed):
 
