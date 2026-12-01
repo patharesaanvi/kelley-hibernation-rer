@@ -10,4 +10,4 @@
 set -e
 module load rerconverge/0.3.0
 cd ~/kelley-hibernation-rer
-Rscript scripts/plot_rer30_meeting.R
+Rscript scripts/plot_rer30_figures.R
