@@ -1,4 +1,4 @@
-# Week of November 24–30, 2026: Hibernation association and enrichment tutorial
+# Hibernation association and enrichment tutorial
 
 This **worked example** documents what we ran **after** the 30-gene gene trees and relative evolutionary-rate (RER) residuals were generated. Earlier steps (sequence retrieval, alignment, RAxML-NG, `readTrees`, `getAllResiduals`) will receive their own tutorial later.
 
