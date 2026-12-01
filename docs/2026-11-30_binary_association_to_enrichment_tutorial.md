@@ -93,7 +93,7 @@ The following gene statistics were copied from the actual updated association ou
 
 `P` is the raw association p-value; `p.adj` applies Benjamini–Hochberg correction across the 30 pilot genes. At a **chosen FDR threshold of 0.05**, only TRIM52 passes. The threshold is a conventional interpretation rule, **not** an argument passed to `correlateWithBinaryPhenotype()`. No biological causality is established.
 
-## 2. Generate the three meeting figures
+## 2. Generate the three figures
 
 **Question:** What species were assigned to each group, how do TRIM52 rates vary across branches, and how do all 30 genes rank by association?
 
