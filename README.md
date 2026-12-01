@@ -35,7 +35,7 @@ Identify genes with relatively accelerated or decelerated evolutionary rates ass
 
 See [November 24 lab notebook](notebooks/2026-11-24_pilot30.md) and [30-gene pilot workflow](docs/pilot30_workflow.md).
 
-## November 30, 2026 — binary association, figures, pathway-enrichment test
+## Binary association, figures, and pathway-enrichment test
 
 **Start here for this week's reproducible worked example:** [Binary association → visualizations → enrichment tutorial](docs/2026-11-30_binary_association_to_enrichment_tutorial.md).
 
