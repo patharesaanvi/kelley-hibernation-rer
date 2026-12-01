@@ -1,0 +1,54 @@
+assembly_id	common_name	original_status	phenotype
+bosTau9	Domestic cow	Non-hibernation	background
+susScr11	Wild boar	Non-hibernation	background
+HLailMel2	Giant panda	Non-hibernation	background
+HLursThi1	Asian black bear	Hibernation	foreground
+HLursAme2	American black bear	Hibernation	foreground
+ursMar1	Polar bear	Non-hibernation	background
+HLursArc1	Brown bear	Hibernation	foreground
+canFam4	Domestic dog	Non-hibernation	background
+felCat9	Domestic cat	Non-hibernation	background
+HLmyoSep1	Northern long-eared bat	Hibernation	foreground
+myoBra1	Brandt's bat	Hibernation	foreground
+myoLuc2	Little brown bat	Hibernation	foreground
+myoDav1	David's myotis	Hibernation	foreground
+HLmyoMyo6	Greater mouse-eared bat	Hibernation	foreground
+HLlasBor1	Eastern red bat	Hibernation	foreground
+eptFus1	Big brown bat	Hibernation	foreground
+HLpipPip2	Common pipistrelle	Hibernation	foreground
+HLminSch1	Common bent-wing bat	Hibernation	foreground
+HLminNat1	Natal long-fingered bat	Hibernation	foreground
+HLtadBra1	Mexican free-tailed bat	Non-hibernation	background
+HLdesRot2	Common vampire bat	Non-hibernation	background
+HLpteVam2	Large flying fox	Non-hibernation	background
+HLrouAeg4	Egyptian rousette	Non-hibernation	background
+HLrhiFer5	Greater horseshoe bat	Hibernation	foreground
+HLrhiSin1	Chinese rufous horseshoe bat	Hibernation	foreground
+HLhipArm1	Great roundleaf bat	hibernation	foreground
+eriEur2	Western European hedgehog	Hibernation	foreground
+hg38	Human	Non-hibernation	background
+panTro6	Chimpanzee	Non-hibernation	background
+gorGor6	Gorilla	Non-hibernation	background
+rheMac10	Rhesus macaque	Non-hibernation	background
+HLcheMed1	Fat-tailed dwarf lemur	Hibernation	foreground
+micMur3	Gray mouse lemur	Hibernation	foreground
+otoGar3	Northern greater galago lemur	Non-hibernation	background
+mm39	Mouse	Non-hibernation	background
+HLratNor7	Brown rat	Non-hibernation	background
+mesAur1	Syrian hamster	Hibernation	foreground
+HLellTal1	Northern mole vole	Non-hibernation	background
+HLzapHud1	Meadow jumping mouse	Hibernation	foreground
+HLallBul1	Gobi jerboa	Hibernation	foreground
+cavPor3	Guinea pig	Non-hibernation	background
+HLsciCar1	Eastern gray squirrel	Non-hibernation	background
+HLxerIna1	South African ground squirrel	Non-hibernation	background
+HLmarFla1	Yellow-bellied marmot	Hibernation	foreground
+HLmarHim1	Himalayan marmot	Hibernation	foreground
+HLmarMar1	Alpine marmot	Hibernation	foreground
+HLmarMon1	Woodchuck	Hibernation	foreground
+HLspeDau1	Daurian ground squirrel	Hibernation	foreground
+HLuroPar1	Arctic ground squirrel	Hibernation	foreground
+speTri2	Thirteen-lined ground squirrel	Hibernation	foreground
+HLmusAve1	Hazel dormouse	Hibernation	foreground
+HLgliGli1	Fat dormouse	Hibernation	foreground
+HLoryCunCun4	European rabbit	Non-hibernation	background
