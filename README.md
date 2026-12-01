@@ -4,7 +4,7 @@ Kelley Lab computational research project investigating evolutionary-rate shifts
 
 ## Research objective
 
-Identify genes with relatively accelerated or decelerated evolutionary rates associated with hibernation, including possible shared shifts across independently hibernating lineages. **No phenotype-association results or candidate hibernation genes have been established yet.**
+Identify genes with relatively accelerated or decelerated evolutionary rates associated with hibernation, including possible shared shifts across independently hibernating lineages. **The 30-gene pilot has exploratory phenotype-association results; no validated candidate hibernation genes have been established.**
 
 ## Workflow
 
@@ -14,9 +14,9 @@ Identify genes with relatively accelerated or decelerated evolutionary rates ass
 4. Use RAxML-NG to optimize branch lengths on a fixed species-tree topology.
 5. Assemble compatible gene trees and import them using RERconverge `readTrees()`.
 6. Calculate preliminary relative evolutionary-rate residuals with `getAllResiduals()`; inspect their structure and quality.
-7. **Planned, not yet performed:** expand the background gene set, validate phenotypes, test associations with hibernation, apply multiple-testing correction, and investigate functional enrichment and other biological follow-up analyses.
+7. **Exploratory pilot completed (November 30):** construct binary hibernation paths, test 30 gene-level associations, generate three figures, and run an MSigDB pathway-enrichment technical test. Expand the gene background and validate phenotypes before biological conclusions.
 
-## Current progress — November 24, 2026
+## Upstream pilot progress — November 24, 2026
 
 ### Initial HBB pilot
 - Prepared the selected-species metadata: **58 candidate mammals**, **53 represented in Hiller**.
@@ -31,9 +31,19 @@ Identify genes with relatively accelerated or decelerated evolutionary rates ass
 - Checked that all 30 fitted trees have compatible unrooted topologies on their respective overlapping species sets, with no missing, negative, or nonfinite fitted branch lengths. These checks do **not** establish alignment quality or orthology.
 - Imported all 30 trees into RERconverge using `readTrees(minTreesAll = 3, max.read = 30)`. The resulting master tree includes **53 species**, with master branch lengths estimated from **three full-coverage genes**.
 - Completed `getAllResiduals()`. The **preliminary** output is a **30 × 627 gene-by-phylogenetic-path residual matrix**. Column meaning, missing/undefined residuals, and the numerical suitability of the rates require further validation.
-- **No hibernation-phenotype association test has been run.**
+- At this historical stage, **no hibernation-phenotype association test had been run**; it was completed in the subsequent November 30 update.
 
 See [November 24 lab notebook](notebooks/2026-11-24_pilot30.md) and [30-gene pilot workflow](docs/pilot30_workflow.md).
+
+## November 30, 2026 — binary association, figures, pathway-enrichment test
+
+**Start here for this week's reproducible worked example:** [Binary association → visualizations → enrichment tutorial](docs/2026-11-30_binary_association_to_enrichment_tutorial.md).
+
+Starting from previously calculated 30 × 627 RER residuals, the updated pilot assigned **31 hibernating and 22 non-hibernating species**, tested associations across **30 genes**, and generated three PDF figures. **TRIM52** had the smallest BH-adjusted gene-level p-value (**0.00233**); this remains a preliminary association under an unvalidated phenotype model.
+
+The pathway test loaded **7,837 MSigDB C2 gene sets**. None overlapped at least 10 pilot genes. A relaxed **3-gene minimum** allowed **33 exploratory tests**; **none** had an adjusted p-value below 0.05. This completed the computational walkthrough as a technical pilot, **not** a biologically validated pathway analysis.
+
+The tutorial contains the exact SLURM commands, script references, observed output snippets, output paths, and reproducibility limitations. The original PDFs and full output data are currently on Hummingbird, **not embedded in the GitHub documentation yet**.
 
 ## Next steps
 
@@ -41,7 +51,7 @@ See [November 24 lab notebook](notebooks/2026-11-24_pilot30.md) and [30-gene pil
 - Review coding alignment, strand/frame handling, orthology, and branch-length quality across genes.
 - Decide a scientifically suitable minimum species/lineage coverage with the supervising researcher.
 - The core Python staging/fitting scripts, five-/25-gene SLURM wrappers, RERconverge scripts and the three pilot candidate tables are committed. Five SLURM wrappers were updated to reference the repository's scripts/ directory; these revised wrappers have not been rerun on Hummingbird. The separate TRIM52-only candidate file and some exact run-preparation steps remain to document.
-- Expand to a larger gene set before interpreting rates and performing hibernation association tests.
+- Expand to a larger gene set before interpreting the preliminary gene-level and pathway results biologically.
 
 ## Repository structure
 
