@@ -103,7 +103,7 @@ The following gene statistics were copied from the actual updated association ou
 
 **Question:** What species were assigned to each group, how do TRIM52 rates vary across branches, and how do all 30 genes rank by association?
 
-The [plotting script](../scripts/plot_rer30_meeting.R) reads the **already calculated** trees, RERs, phenotype classification and association table. It does **not** refit gene trees or rerun associations.
+The [plotting script](../scripts/plot_rer30_figures.R) reads the **already calculated** trees, RERs, phenotype classification and association table. It does **not** refit gene trees or rerun associations.
 
 ```bash
 cd ~/kelley-hibernation-rer
@@ -260,7 +260,7 @@ To verify the enrichment results from job 1038515, inspect `rer30_enrich_1038515
 ## Sources and related work
 
 - [Full binary-phenotype script](../scripts/run_rer30_binary.R) and [SLURM wrapper](../slurm/run_rer30_binary.sh)
-- [Figure script](../scripts/plot_rer30_meeting.R) and [SLURM wrapper](../slurm/run_rer30_figures.sh)
+- [Figure script](../scripts/plot_rer30_figures.R) and [SLURM wrapper](../slurm/run_rer30_figures.sh)
 - [Enrichment script](../scripts/run_rer30_enrichment.R) and [SLURM wrapper](../slurm/run_rer30_enrichment.sh)
 - [November 24 upstream pilot notebook](../notebooks/2026-11-24_pilot30.md) (upstream work, not repeated here)
 - [RERconverge source](https://github.com/nclark-lab/RERconverge)
