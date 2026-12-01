@@ -93,15 +93,6 @@ git commit -m "Publish original 30-gene phenotype and association outputs"
 git push origin main
 ```
 
-**Inspect the files, rather than relying only on a success message:**
-
-```bash
-ROOT=/scratch/spathare/hibernation_rer
-head -n 6 "$ROOT/pilot30_binary_smoketest/phenotype_species.tsv"
-head -n 6 "$ROOT/pilot30_binary_smoketest/binary_association.tsv"
-Rscript -e 'x <- readRDS("/scratch/spathare/hibernation_rer/pilot30_binary_smoketest/hibernation_paths.rds"); cat("Phenotype path entries:", length(x), "\\n")'
-```
-
 **Observed summary from the completed updated run:**
 
 ```text
