@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Three meeting-ready figures for the UPDATED 30-gene hibernation pilot.
+# Three figures for the UPDATED 30-gene hibernation pilot.
 # Reads existing RERconverge results; does NOT repeat tree fitting or association tests.
 # Execute from the repository root after the updated binary association job has completed.
 suppressPackageStartupMessages(library(RERconverge))
