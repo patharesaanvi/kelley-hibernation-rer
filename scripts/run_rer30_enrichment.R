@@ -40,22 +40,28 @@ writeLines(c(paste("GMT file:", gmt_file),
              paste("Analysis:", normalizePath(infile, mustWork = TRUE))),
            file.path(outdir, "input_provenance.txt"))
 annots <- read.gmt(gmt_file)
-if (!is.list(annots) || !length(annots)) stop("No pathways loaded from GMT")
-annots <- lapply(annots, unique)
-path_names <- names(annots)
-if (is.null(path_names)) path_names <- paste0("pathway_", seq_along(annots))
-overlap <- vapply(annots, function(g) sum(unique(g) %in% names(stats)), integer(1))
+# RERconverge::read.gmt returns a pathway-group object with
+# $genesets and $geneset.names, NOT a bare named list of pathways.
+if (!is.list(annots) || !all(c("genesets", "geneset.names") %in% names(annots))) {
+  stop("read.gmt did not return the expected genesets/geneset.names structure")
+}
+genesets <- lapply(annots$genesets, unique)
+path_names <- annots$geneset.names
+if (length(genesets) == 0L || length(path_names) != length(genesets)) {
+  stop("Invalid or empty GMT pathway collection")
+}
+overlap <- vapply(genesets, function(g) sum(g %in% names(stats)), integer(1))
 counts <- data.frame(pathway = path_names,
-                     genes_in_gmt_pathway = lengths(annots),
+                     genes_in_gmt_pathway = lengths(genesets),
                      pilot_genes_overlap = overlap)
 counts <- counts[order(-counts$pilot_genes_overlap, counts$pathway), , drop = FALSE]
 write.table(counts, file.path(outdir, "pathway_gene_overlap.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
-cat("Pathways loaded:", length(annots), "\n")
+cat("Pathways loaded:", length(genesets), "\n")
 cat("Pathways with >= 10 pilot genes:", sum(overlap >= 10), "\n")
 cat("Pathways with >= 3 pilot genes:", sum(overlap >= 3), "\n")
 cat("Pilot genes matching any GMT pathway:",
-    length(intersect(names(stats), unique(unlist(annots, use.names = FALSE)))), "\n")
+    length(intersect(names(stats), unique(unlist(genesets, use.names = FALSE)))), "\n")
 
 # The walkthrough requires the set of pathways nested under a named
 # annotation collection and uses fastwilcoxGMTall(num.g=10).
