@@ -28,8 +28,6 @@ If `git: command not found` appears, loading the Git module as shown above fixes
 
 ## 1. Assign the binary hibernation phenotype and test associations
 
-**Question:** Do relative rates on phylogenetic paths correlate with our provisional binary hibernation classification?
-
 The [binary analysis script](../scripts/run_rer30_binary.R) reads the stored trees, stored RER matrix, and metadata. For the **updated** pilot, 31 species are classified as foreground (hibernation), 22 as background (non-hibernation), and none is left conditional/excluded. 
 
 **How it works — actual code excerpt:**
