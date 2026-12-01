@@ -132,33 +132,27 @@ sbatch slurm/run_rer30_figures.sh
 
 For the TRIM52 tree, I used branch colors to represent relative evolutionary rates instead of using the RER values as branch lengths. I also replaced the genome assembly IDs with common species names to make the figure easier to read. These changes only affect how the tree is displayed, not the underlying results.
 
-**Inspect/copy PDFs from Hummingbird** (run on your Mac, adjusting hostname if needed):
+**Generated figures**
 
-```bash
-mkdir -p ~/Desktop/Kelley_RER_Figures
-scp 'spathare@hb.ucsc.edu:/scratch/spathare/hibernation_rer/pilot30_meeting_figures/*.pdf' ~/Desktop/Kelley_RER_Figures/
-open ~/Desktop/Kelley_RER_Figures
-```
+The plotting script above writes three PDF figures to `/scratch/spathare/hibernation_rer/pilot30_meeting_figures/`. The original PDFs are linked below so the results can be inspected without repeating the analysis.
 
-**Publishing figures:** The three original PDF figures are preserved on Hummingbird. Run [`scripts/prepare_weekly_figure_assets.sh`](../scripts/prepare_weekly_figure_assets.sh) there to copy them into `docs/assets/2026-11-30/`, generate PNGs if `pdftoppm` is available, and commit/push them. **The GitHub version does not contain these binary images until that publication step is completed.** After publication, the preview links below will display the actual figures. Alternatively, upload the six prepared original-PDF/PNG files into that directory through the GitHub web interface.
+**Figure 1 — Foreground/background assignments**
 
-**Figure 1 — Foreground/background assignments (31 red, 22 blue)**
+[View Figure 1: 53-species phenotype phylogeny (PDF)](assets/2026-11-30/01_foreground_background_phylogeny.pdf)
 
-![53-species foreground/background tree](assets/2026-11-30/01_foreground_background_phylogeny.png)
+Red species labels represent the 31 species classified as hibernating; blue labels represent the 22 non-hibernating species.
 
-[Open full-resolution PDF](assets/2026-11-30/01_foreground_background_phylogeny.pdf)
+**Figure 2 — TRIM52 relative evolutionary rates**
 
-**Figure 2 — TRIM52 branch-level RERs (30 species)**
+[View Figure 2: TRIM52 RER phylogeny (PDF)](assets/2026-11-30/02_TRIM52_RER_phylogeny.pdf)
 
-![TRIM52 RER phylogeny](assets/2026-11-30/02_TRIM52_RER_phylogeny.png)
+Branch color represents RER values (red = positive, blue = negative, white = near zero, gray = unavailable) for the 30 species retained in TRIM52. Branch lengths in this display do not represent physical evolutionary distances.
 
-[Open full-resolution PDF](assets/2026-11-30/02_TRIM52_RER_phylogeny.pdf)
+**Figure 3 — Gene associations with hibernation**
 
-**Figure 3 — Gene-level association estimates (30 genes)**
+[View Figure 3: All 30 gene associations (PDF)](assets/2026-11-30/03_all30_gene_associations.pdf)
 
-![All 30 gene association coefficients](assets/2026-11-30/03_all30_gene_associations.png)
-
-[Open full-resolution PDF](assets/2026-11-30/03_all30_gene_associations.pdf)
+The figure plots the `Rho` association coefficient for all 30 genes, highlighting TRIM52. The actual association statistics are available in [`binary_association.tsv`](../results/pilot30_binary/binary_association.tsv).
 
 ## 3. Run the MSigDB pathway-enrichment technical test
 
