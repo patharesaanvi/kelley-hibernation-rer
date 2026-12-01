@@ -73,7 +73,7 @@ Updated association run: **SLURM job 1038439**. Expected outputs under `/scratch
 - [`phenotype_species.tsv` — all 53 species and foreground/background classifications](../results/pilot30_binary/phenotype_species.tsv)
 - [`binary_association.tsv` — the original 30-gene Rho, N, P, and p.adj table](../results/pilot30_binary/binary_association.tsv)
 
-**Observed summary from the completed updated run:**
+**Observed output from the binary association analysis (SLURM job 1038439):**
 
 ```text
 Foreground: 31  Background: 22  Conditional excluded: 0
