@@ -128,7 +128,25 @@ scp 'spathare@hb.ucsc.edu:/scratch/spathare/hibernation_rer/pilot30_meeting_figu
 open ~/Desktop/Kelley_RER_Figures
 ```
 
-**Figure embedding status:** PDFs were reviewed during the pilot, but they have **not been committed to GitHub**. Add optimized PNG previews and links to the original PDFs in a later commit; do not represent these as embedded figures yet.
+**Publishing figures:** The three original PDF figures are preserved on Hummingbird. Run [`scripts/prepare_weekly_figure_assets.sh`](../scripts/prepare_weekly_figure_assets.sh) there to copy them into `docs/assets/2026-11-30/`, generate PNGs if `pdftoppm` is available, and commit/push them. **The GitHub version does not contain these binary images until that publication step is completed.** After publication, the preview links below will display the actual figures. Alternatively, upload the six prepared original-PDF/PNG files into that directory through the GitHub web interface.
+
+**Figure 1 — Foreground/background assignments (31 red, 22 blue)**
+
+![53-species foreground/background tree](assets/2026-11-30/01_foreground_background_phylogeny.png)
+
+[Open full-resolution PDF](assets/2026-11-30/01_foreground_background_phylogeny.pdf)
+
+**Figure 2 — TRIM52 branch-level RERs (30 species)**
+
+![TRIM52 RER phylogeny](assets/2026-11-30/02_TRIM52_RER_phylogeny.png)
+
+[Open full-resolution PDF](assets/2026-11-30/02_TRIM52_RER_phylogeny.pdf)
+
+**Figure 3 — Gene-level association estimates (30 genes)**
+
+![All 30 gene association coefficients](assets/2026-11-30/03_all30_gene_associations.png)
+
+[Open full-resolution PDF](assets/2026-11-30/03_all30_gene_associations.pdf)
 
 ## 3. Run the MSigDB pathway-enrichment technical test
 
@@ -198,6 +216,23 @@ cat "$ROOT/enrichment_exploratory_num3.txt"
 | `PEREZ_TP53_TARGETS` | +0.1900 | 0.229493 | 0.797761 | 4 |
 
 **Interpretation:** No pathway reached the **walkthrough's minimum 10-gene overlap**, so the default enrichment was not run. At a **relaxed minimum of 3** (for testing pipeline execution), 33 gene sets were evaluated; two had raw p < 0.05, **zero had adjusted p < 0.05**. The negative enrichment statistics refer to low ranks in the signed association list, **not** measured downregulation during hibernation.
+
+## 3a. Inspect the representative output files committed to GitHub
+
+These small CSV files reproduce the **reported numeric output** and are browsable directly in the repository. They are not synthetic examples; values were transcribed from the actual completed run and rounded to the precision displayed in the original reports.
+
+- [30-gene association results, 30 rows](../results/2026-11-30_association_selected_output.csv): gene, Rho, N, raw p-value, adjusted p-value.
+- [Selected pathway-enrichment results, 7 rows](../results/2026-11-30_enrichment_selected_output.csv): statistic, raw and adjusted p-values, overlap count, and gene identities. **Only a representative subset of 33 tested pathways**, not the complete enrichment output.
+
+**Verify the most important values yourself:**
+
+```bash
+ROOT=/scratch/spathare/hibernation_rer
+grep '^TRIM52[[:space:]]' "$ROOT/pilot30_binary_smoketest/binary_association.tsv"
+grep 'MEISSNER_BRAIN_HCP' "$ROOT/pilot30_enrichment_smoketest/enrichment_exploratory_num3.txt"
+```
+
+The complete original TSV/RDS files and the full 33-pathway output remain on Hummingbird. Do not confuse the selected CSV with the full raw logs. The [figure-publication helper](../scripts/prepare_weekly_figure_assets.sh) is separate from the computational scripts and copies output files **without rerunning the analysis**.
 
 ## 4. Check completed run and caveats
 
