@@ -1,6 +1,6 @@
 # Hibernation association and enrichment tutorial
 
-This **worked example** documents what we ran **after** the 30-gene gene trees and relative evolutionary-rate (RER) residuals were generated. Earlier steps (sequence retrieval, alignment, RAxML-NG, `readTrees`, `getAllResiduals`) will receive their own tutorial later.
+This **example** documents what I ran **after** the 30-gene gene trees and relative evolutionary-rate (RER) residuals were generated. Earlier steps (sequence retrieval, alignment, RAxML-NG, `readTrees`, `getAllResiduals`) will receive their own tutorial later.
 
 **Purpose:** reproduce the binary-trait association, three figures, and pathway-enrichment technical test on UCSC Hummingbird. Results are **exploratory**: the phenotype labels, phylogenetic treatment, gene coverage and RER estimates require biological validation. The documented commands ran on existing Hummingbird inputs.
 
@@ -52,7 +52,7 @@ association <- correlateWithBinaryPhenotype(
 )
 ```
 
-**Important:** this excerpt shows the key operations; `foreground`, `root`, and input validation are defined in the full [script](../scripts/run_rer30_binary.R). Only **terminal branches** are coded foreground (1); internal branches are coded 0. We did **not** reconstruct ancestral hibernation states. The RER matrix and phenotype vector each have 627 path positions; these are not 627 distinct species or independent experiments.
+**Important:** this excerpt shows the key operations; `foreground`, `root`, and input validation are defined in the full [script](../scripts/run_rer30_binary.R). Only **terminal branches** are coded foreground (1); internal branches are coded 0. I did **not** reconstruct ancestral hibernation states. The RER matrix and phenotype vector each have 627 path positions; these are not 627 distinct species or independent experiments.
 
 **Run the actual script using SLURM:**
 
