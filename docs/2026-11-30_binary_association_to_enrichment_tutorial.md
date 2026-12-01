@@ -221,22 +221,7 @@ cat "$ROOT/enrichment_exploratory_num3.txt"
 
 **Interpretation:** No pathway reached the **walkthrough's minimum 10-gene overlap**, so the default enrichment was not run. At a **relaxed minimum of 3** (for testing pipeline execution), 33 gene sets were evaluated; two had raw p < 0.05, **zero had adjusted p < 0.05**. The negative enrichment statistics refer to low ranks in the signed association list, **not** measured downregulation during hibernation.
 
-## 3a. Inspect the representative output files committed to GitHub
-
-These small CSV files reproduce the **reported numeric output** and are browsable directly in the repository. They are not synthetic examples; values were transcribed from the actual completed run and rounded to the precision displayed in the original reports.
-
-- [30-gene association results, 30 rows](../results/2026-11-30_association_selected_output.csv): gene, Rho, N, raw p-value, adjusted p-value.
-- [Selected pathway-enrichment results, 7 rows](../results/2026-11-30_enrichment_selected_output.csv): statistic, raw and adjusted p-values, overlap count, and gene identities. **Only a representative subset of 33 tested pathways**, not the complete enrichment output.
-
-**Verify the most important values yourself:**
-
-```bash
-ROOT=/scratch/spathare/hibernation_rer
-grep '^TRIM52[[:space:]]' "$ROOT/pilot30_binary_smoketest/binary_association.tsv"
-grep 'MEISSNER_BRAIN_HCP' "$ROOT/pilot30_enrichment_smoketest/enrichment_exploratory_num3.txt"
-```
-
-The complete original TSV/RDS files and the full 33-pathway output remain on Hummingbird. Do not confuse the selected CSV with the full raw logs. The [figure-publication helper](../scripts/prepare_weekly_figure_assets.sh) is separate from the computational scripts and copies output files **without rerunning the analysis**.
+[View selected pathway-enrichment results (CSV)](../results/2026-11-30_enrichment_selected_output.csv). This file contains seven representative pathways from the 33 tested; the full exploratory output remains on Hummingbird.
 
 ## 4. Check completed run and caveats
 
