@@ -73,24 +73,6 @@ Updated association run: **SLURM job 1038439**. Expected outputs under `/scratch
 - [`phenotype_species.tsv` — all 53 species and foreground/background classifications](../results/pilot30_binary/phenotype_species.tsv)
 - [`binary_association.tsv` — the original 30-gene Rho, N, P, and p.adj table](../results/pilot30_binary/binary_association.tsv)
 
-**Publication status:** These original TSVs are still on Hummingbird; the two links above will become active **after** you copy and push the original files into `results/pilot30_binary/`. This is different from the already committed representative association CSV.
-
-To publish the unmodified outputs on Hummingbird:
-
-```bash
-cd ~/kelley-hibernation-rer
-module load git/2.52.0
-git pull --ff-only origin main
-mkdir -p results/pilot30_binary
-cp /scratch/spathare/hibernation_rer/pilot30_binary_smoketest/phenotype_species.tsv results/pilot30_binary/
-cp /scratch/spathare/hibernation_rer/pilot30_binary_smoketest/binary_association.tsv results/pilot30_binary/
-head -n 3 results/pilot30_binary/phenotype_species.tsv
-head -n 3 results/pilot30_binary/binary_association.tsv
-git add results/pilot30_binary/
-git commit -m "Publish original 30-gene phenotype and association outputs"
-git push origin main
-```
-
 **Observed summary from the completed updated run:**
 
 ```text
