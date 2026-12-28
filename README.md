@@ -1,10 +1,15 @@
 # Mammalian Hibernation — Relative Evolutionary Rate Analysis
 
+**Authors**. Saanvi Pathare, Avrami Aharonoff.
+
 Kelley Lab computational research project investigating evolutionary-rate shifts associated with hibernation across mammals using RERconverge.
 
 ## Research objective
 
 Identify genes with relatively accelerated or decelerated evolutionary rates associated with hibernation, including possible shared shifts across independently hibernating lineages. **The 30-gene pilot has exploratory phenotype-association results; no validated candidate hibernation genes have been established.**
+
+> [!CAUTION]
+> **Avrami's feedback.** A getting started section in the README would be useful. What modules did you have to load? What resources did you need and where can we find them? Or you can link to a getting started file you have somewhere else in this repo.
 
 ## Workflow
 
@@ -31,6 +36,9 @@ Identify genes with relatively accelerated or decelerated evolutionary rates ass
 - Extracted HBB coding-alignment data and fitted RAxML-NG branch lengths on a pruned, fixed Hiller topology.
 - Confirmed that RERconverge `readTrees()` could import the single HBB tree; `getAllResiduals()` could not be completed meaningfully with this single-gene input.
 - Performed HBB reference-gap, topology, bootstrap (100 replicates), and 10%-missingness checks; see the [November 17 notebook](notebooks/2026-11-17_quality_control.md).
+
+> [!CAUTION]
+> **Avrami's feedback.** Describe what the initial pilot in sentence structure before going into the hash marks of what you did. For example, "I ran a pilot on one gene in 50 species (30 non-hibernators, 20 hibernators) to confirm...".
 
 ### Multi-gene technical pilot
 - Adapted the existing extraction / RAxML-NG workflow for **30 selected protein-coding genes**.
