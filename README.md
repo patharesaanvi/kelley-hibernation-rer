@@ -96,3 +96,5 @@ In particular, the combined pilot outputs are under `pilot30_combined/`. Core so
 
 - [Hiller 470-way Mammalian Alignment — UCSC](https://genome.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=cons470way)
 - [RERconverge — GitHub](https://github.com/nclark-lab/RERconverge)
+> [!CAUTION]
+> **Avrami's feedback.** This should be in the Getting Started section above.
