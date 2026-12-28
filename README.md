@@ -10,11 +10,17 @@ Identify genes with relatively accelerated or decelerated evolutionary rates ass
 
 1. Start with the **Hiller 470-way mammalian alignment** and the selected mammalian assemblies.
 > [!CAUTION]
-> **Avrami's feedback:** What do you mean "Start with"? Does you mean to say Download the alignment and corresponding genome assemblies?
+> **Avrami's feedback.** What do you mean "Start with"? Does you mean to say "Download the alignment and corresponding genome assemblies?" If yes, please add "from...",.e.g, NCBI. If not, still needs clarification because I'm not sure what "Start with" means.
 2. Identify human coding-exon intervals from MANE transcript annotations and extract corresponding aligned sequences.
+> [!CAUTION]
+> **Avrami's feedback.** Please add a link or reference to the MANE transcript so the reader knows what this is.  
 3. Filter gene-specific alignments for missing sequence data and retained taxa.
+> [!CAUTION]
+> **Avrami's feedback.** I'm not sure what you mean by retained taxa. 
 4. Use RAxML-NG to optimize branch lengths on a fixed species-tree topology.
 5. Assemble compatible gene trees and import them using RERconverge `readTrees()`.
+> [!CAUTION]
+> **Avrami's feedback.** What does it mean to assemble compatible gene trees? Import them to where?
 6. Calculate preliminary relative evolutionary-rate residuals with `getAllResiduals()`; inspect their structure and quality.
 7. **Exploratory pilot completed (November 30):** construct binary hibernation paths, test 30 gene-level associations, generate three figures, and run an MSigDB pathway-enrichment technical test. Expand the gene background and validate phenotypes before biological conclusions.
 
