@@ -38,7 +38,7 @@ Identify genes with relatively accelerated or decelerated evolutionary rates ass
 - Performed HBB reference-gap, topology, bootstrap (100 replicates), and 10%-missingness checks; see the [November 17 notebook](notebooks/2026-11-17_quality_control.md).
 
 > [!CAUTION]
-> **Avrami's feedback.** Describe what the initial pilot in sentence structure before going into the hash marks of what you did. For example, "I ran a pilot on one gene in 50 species (30 non-hibernators, 20 hibernators) to confirm...".
+> **Avrami's feedback.** Describe what the initial pilot in sentence structure before going into the hash marks of what you did. For example, "I ran a pilot on one gene in 50 species (30 non-hibernators, 20 hibernators) to confirm...". Please do the same with the Multi-gene technical pilot.
 
 ### Multi-gene technical pilot
 - Adapted the existing extraction / RAxML-NG workflow for **30 selected protein-coding genes**.
@@ -51,6 +51,9 @@ Identify genes with relatively accelerated or decelerated evolutionary rates ass
 
 See [November 24 lab notebook](notebooks/2026-11-24_pilot30.md) and [30-gene pilot workflow](docs/pilot30_workflow.md).
 
+> [!CAUTION]
+> **Avrami's feedback.** What do mean "At this historical stage"?
+
 ## Binary association, figures, and pathway-enrichment test
 
 **Start here for this week's reproducible worked example:** [Binary association → visualizations → enrichment tutorial](docs/2026-11-30_binary_association_to_enrichment_tutorial.md).
@@ -60,6 +63,9 @@ Starting from previously calculated 30 × 627 RER residuals, the updated pilot a
 The pathway test loaded **7,837 MSigDB C2 gene sets**. None overlapped at least 10 pilot genes. A relaxed **3-gene minimum** allowed **33 exploratory tests**; **none** had an adjusted p-value below 0.05. This completed the computational walkthrough as a technical pilot, **not** a biologically validated pathway analysis.
 
 The tutorial contains the exact SLURM commands, script references, observed output snippets, output paths, and reproducibility limitations. The original PDFs and full output data are currently on Hummingbird, **not embedded in the GitHub documentation yet**.
+
+> [!CAUTION]
+> **Avrami's feedback.** Once again, please provide some context. How is this different from what you did earlier? I think you get straight into the work without setting the stage for the reader. 
 
 ## Next steps
 
