@@ -9,7 +9,7 @@ Identify genes with relatively accelerated or decelerated evolutionary rates ass
 ## Workflow
 
 1. Start with the **Hiller 470-way mammalian alignment** and the selected mammalian assemblies.
-> [!FEEBACK]
+> [!CAUTION]
 > **Avrami's feedback:** What do you mean "Start with"? Does you mean to say Download the alignment and corresponding genome assemblies?
 2. Identify human coding-exon intervals from MANE transcript annotations and extract corresponding aligned sequences.
 3. Filter gene-specific alignments for missing sequence data and retained taxa.
