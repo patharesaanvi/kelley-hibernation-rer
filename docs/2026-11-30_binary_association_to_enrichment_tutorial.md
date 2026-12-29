@@ -36,6 +36,9 @@ module load git/2.52.0
 git pull --ff-only origin main
 ```
 
+> [!CAUTION]
+> **Avrami's feedback.** What does this mean? I think I get what you mean, but imagine someone else is trying to reproduce this. Why would they need to do this when you never had them clone your repo to begin with? Should there be something in the Getting Started about cloning the repo?
+
 If `git: command not found` appears, loading the Git module as shown above fixes that shell environment.
 
 ## 1. Assign the binary hibernation phenotype and test associations
