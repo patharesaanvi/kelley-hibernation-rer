@@ -116,6 +116,9 @@ The following gene statistics were copied from the actual updated association ou
 
 ## 2. Generate the three figures
 
+> [!CAUTION]
+> **Avrami's feedback.** "the tree figures" is too vague. Need to start writing in more specific language.
+
 **Question:** What species were assigned to each group, how do TRIM52 rates vary across branches, and how do all 30 genes rank by association?
 
 The [plotting script](../scripts/plot_rer30_figures.R) reads the **already calculated** trees, RERs, phenotype classification and association table. It does **not** refit gene trees or rerun associations.
