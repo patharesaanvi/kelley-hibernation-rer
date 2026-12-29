@@ -79,6 +79,9 @@ sbatch slurm/run_rer30_binary.sh
 
 Updated association run: **SLURM job 1038439**. Expected outputs under `/scratch/spathare/hibernation_rer/pilot30_binary_smoketest/`:
 
+> [!CAUTION]
+> **Avrami's feedback.** this slurm output should be stored on this repo. User may not have access to your scratch, also things get deleted in scratch.
+
 | File | What it contains |
 | --- | --- |
 | `phenotype_species.tsv` | Matched master-tree species, names, and classifications |
