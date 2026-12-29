@@ -1,18 +1,30 @@
 # Hibernation association and enrichment tutorial
 
+> [!CAUTION]
+> **Avrami's feedback.** Instead of starting with what where this tutorial fits in the context of your notebook, start fresh. Write this as an independent piece. Just begin with what this tutorial will do. For example, "This tutorial includes the steps to run RERConverge on Hummingbird on a random set of 30 genes. In this tutorial, I show how to load gene trees with readTrees, estimate RER with getAllResiduals, and run a binary trait analysis using hibernation as a binary trait."
+
 This **example** documents what I ran **after** the 30-gene gene trees and relative evolutionary-rate (RER) residuals were generated. Earlier steps (sequence retrieval, alignment, RAxML-NG, `readTrees`, `getAllResiduals`) will receive their own tutorial later.
 
 **Purpose:** reproduce the binary-trait association, three figures, and pathway-enrichment technical test on UCSC Hummingbird. Results are **exploratory**: the phenotype labels, phylogenetic treatment, gene coverage and RER estimates require biological validation. The documented commands ran on existing Hummingbird inputs.
 
 ## 0. What you need before starting
 
+> [!CAUTION]
+> **Avrami's feedback.**  What does "Repository checkout" mean? I've never heard of this term. Try to use the simplest terms possible or give an explanation.
+
 - Repository checkout: `~/kelley-hibernation-rer`
 - Hummingbird software module: `rerconverge/0.3.0` (the SLURM scripts load this)
 - Precomputed input files on Hummingbird:
   - `/scratch/spathare/hibernation_rer/pilot30_combined/rer30_trees.rds` (30 imported gene trees and 53-species master tree)
   - `/scratch/spathare/hibernation_rer/pilot30_combined/rer30_residuals.rds` (30 × 627 RER matrix)
+> [!CAUTION]
+> **Avrami's feedback.** The precomputed input files are not so useful because the reader may not have access to your folders. This tutorial should be an independent document, which means it should include how to make or download the input files or, ff there are not big files, you can store them on this GitHub repo and link them in the tutorial along with a link on how you generated them. 
 - Phenotype assignments in [`config/species_metadata.tsv`](../config/species_metadata.tsv). Classifications refer to the **53 species represented in the master tree**, not every row of this file.
 - For the enrichment section: **human gene symbols** GMT `c2.all.v2026.2.Hs.symbols.gmt` from [MSigDB C2 Curated Gene Sets](https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp). The Entrez-ID version is not interchangeable with our gene-symbol IDs.
+> [!CAUTION]
+> **Avrami's feedback.** Explain what you mean by human gene symbols.
+> [!CAUTION]
+> **Avrami's feedback.** Might be useful to link the RERConverge walkthrough, https://github.com/nclark-lab/RERconverge/blob/master/vignettes/FullWalkthroughUTD.pdf, for the Getting Started.
 
 The scripts currently use absolute `/scratch/spathare/hibernation_rer/` paths and write into existing named output directories. Change these paths for another user/system, and **save previous results before rerunning** because outputs may be overwritten. The GMT file, upstream .rds objects, raw sequence inputs, and original PDF outputs are not stored in this repository.
 
