@@ -65,6 +65,9 @@ association <- correlateWithBinaryPhenotype(
 )
 ```
 
+> [!CAUTION]
+> **Avrami's feedback.** You wrote "How it works" but didn't explain how it works. You just gave an exerpt of the script. Explain how it works. What are the inputs of this script? Dependencies? It seems like I can just put this script on hpc along with the precomputed input files and the phenotype assignments, and it'll run. Is this true? Is there a directory structure that needs to be followed? Does it matter where I store all the input files. Perhaps you should add what parts (i.e., paths) in the script need to be changed before running.
+
 **Important:** this excerpt shows the key operations; `foreground`, `root`, and input validation are defined in the full [script](../scripts/run_rer30_binary.R). Only **terminal branches** are coded foreground (1); internal branches are coded 0. I did **not** reconstruct ancestral hibernation states. The RER matrix and phenotype vector each have 627 path positions; these are not 627 distinct species or independent experiments.
 
 **Run the actual script using SLURM:**
